@@ -18,7 +18,7 @@ targets:
         CFBundleShortVersionString: "3.8"
         CFBundleVersion: "1"
         UILaunchScreen: {}
-        UIUserInterfaceStyle: Dark
+        UIUserInterfaceStyle: Automatic
         UIBackgroundModes:
           - fetch
         BGTaskSchedulerPermittedIdentifiers:
