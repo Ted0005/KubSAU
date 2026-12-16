@@ -111,12 +111,94 @@ summary{cursor:pointer;font-weight:600}
 .g.bad{color:var(--warn)}.g.mut{color:var(--mut);font-weight:400}
 .jsec details{border:0;border-top:1px solid var(--ln);border-radius:0;padding:10px 0 0;margin:8px 0 0;background:none}
 [hidden]{display:none!important}
+
+/* Uchyoba 2.0 — visual foundation */
+:root{
+ --bg:#101713;--sf:#19231d;--ink:#f2f7f3;--mut:#9aa99f;--ac:#16784b;--acl:#54c58a;
+ --soft:#223329;--warn:#ff8b78;--ln:#2b3b31;--on:#fff;--lec:#d6a34a;--gry:#829087;
+ --radius:18px;--shadow:0 10px 28px rgba(0,0,0,.16);color-scheme:dark;
+}
+:root[data-theme="light"]{
+ --bg:#f4f7f4;--sf:#ffffff;--ink:#18251d;--mut:#718077;--ac:#16784b;--acl:#168653;
+ --soft:#e8f1eb;--warn:#c95745;--ln:#dce6de;--on:#fff;--lec:#a66a12;--gry:#829087;
+ color-scheme:light;
+}
+html{background:var(--bg);transition:background .2s ease}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;letter-spacing:-.012em}
+main{max-width:680px;padding:18px 18px calc(100px + env(safe-area-inset-bottom,0px))}
+.topline{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin:4px 0 18px}
+.topline h1{font-size:clamp(29px,8vw,36px);letter-spacing:-.045em;margin:4px 0 5px}
+.topline .sub{margin:0;color:var(--mut);font-size:13px}
+.theme-toggle{flex:0 0 44px;width:44px;height:44px;border:1px solid var(--ln);border-radius:15px;background:var(--sf);color:var(--ink);font-size:19px;box-shadow:var(--shadow);cursor:pointer}
+.tabs{background:var(--sf);border:1px solid var(--ln);border-radius:15px;padding:4px;gap:3px;margin:0 0 18px;overflow-x:auto}
+.tabs button{border:0;border-radius:11px;padding:10px 8px;white-space:nowrap;font-size:13px}
+.tabs button[aria-selected="true"]{background:var(--soft);color:var(--acl);border:0}
+.bnav{background:color-mix(in srgb,var(--sf) 92%,transparent);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:1px solid var(--ln);padding:9px 8px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 28px rgba(0,0,0,.07)}
+.bnav button{font-size:10px;gap:5px;color:var(--mut);padding:2px 0}
+.bnav button span{font-size:20px;width:42px;height:28px;display:grid;place-items:center;padding:0;border-radius:12px}
+.bnav button[aria-selected="true"]{color:var(--acl)}
+.bnav button[aria-selected="true"] span{background:var(--soft)}
+.card,.day,.nxt,.jsec,details,form{border-radius:var(--radius);box-shadow:0 2px 12px rgba(0,0,0,.035)}
+.day{border-width:1px;background:var(--sf)}
+.day h2{background:var(--soft);color:var(--ink);font-size:18px;padding:16px}
+.nowbox{background:var(--ac);border-radius:14px;padding:14px 16px}
+.nowbox.calm,.nxt{background:var(--sf);border:1px solid var(--ln);border-radius:15px}
+.pill,.ghost{border-radius:12px;padding:10px 14px}
+.add{border-radius:13px;padding:13px 16px;background:var(--ac)}
+input,select,textarea{border-radius:12px;background:var(--bg);border-color:var(--ln);padding:12px}
+form{padding:16px;border-color:var(--ln)}
+.card{padding:14px 15px;border-radius:15px;background:var(--sf)}
+.strip button[aria-pressed="true"]{color:var(--acl);border-bottom-color:var(--acl)}
+.strip button.td{border-bottom-color:var(--mut)}
+.msg{border-radius:13px;padding:12px 14px}
+.badge,.chip{border-radius:8px}
+button{ -webkit-tap-highlight-color:transparent;transition:background-color .16s ease,transform .16s ease,border-color .16s ease }
+button:active{transform:scale(.98)}
+:focus-visible{outline-color:var(--acl)!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Uchyoba 2.0 — daily dashboard */
+.dashboard{display:grid;gap:14px;padding-bottom:8px}
+.dash-greeting{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:4px 0 2px}
+.dash-greeting h2{font-size:27px;line-height:1.12;margin:0;font-weight:750;letter-spacing:-.04em}
+.dash-greeting p{margin:5px 0 0;color:var(--mut);font-size:14px}
+.dash-date{font-size:12px;color:var(--mut);font-weight:650;text-align:right}
+.dash-hero{position:relative;overflow:hidden;border-radius:22px;padding:19px;background:linear-gradient(135deg,#12633f,#188957 65%,#2b9b68);color:#fff;box-shadow:0 12px 30px rgba(10,95,57,.2)}
+.dash-hero:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(255,255,255,.14);border-radius:50%;right:-55px;top:-75px;box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 45px rgba(255,255,255,.025)}
+.dash-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.11em;font-weight:750;opacity:.8}
+.dash-hero h3{font-size:21px;line-height:1.22;margin:8px 0 5px;max-width:85%;letter-spacing:-.025em}
+.dash-hero p{font-size:13px;margin:0;opacity:.84}
+.dash-hero button{margin-top:15px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:white;border-radius:12px;padding:9px 13px;font:600 13px inherit}
+.dash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.dash-stat{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:13px 11px;min-width:0}
+.dash-stat strong{display:block;font-size:23px;line-height:1.1;letter-spacing:-.04em;font-weight:750}
+.dash-stat span{display:block;color:var(--mut);font-size:11px;margin-top:5px;line-height:1.25}
+.dash-section{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:15px}
+.dash-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+.dash-section-head h3{font-size:16px;margin:0;font-weight:750;letter-spacing:-.02em}
+.dash-link{border:0;background:none;color:var(--acl);font:600 12px inherit;padding:4px;cursor:pointer}
+.dash-lesson{display:grid;grid-template-columns:55px 1fr;gap:11px;padding:11px 0;border-top:1px solid var(--ln)}
+.dash-lesson:first-of-type{border-top:0;padding-top:0}
+.dash-time{font-size:12px;font-weight:700;color:var(--acl);font-variant-numeric:tabular-nums;padding-top:2px}
+.dash-lesson strong{display:block;font-size:14px;line-height:1.3}
+.dash-lesson small{display:block;color:var(--mut);font-size:12px;margin-top:4px}
+.dash-task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--ln)}
+.dash-task:first-of-type{border-top:0;padding-top:0}
+.dash-task input{width:19px;height:19px;flex:none;margin:1px 0 0;accent-color:var(--acl)}
+.dash-task strong{display:block;font-size:13px;line-height:1.35}
+.dash-task small{display:block;color:var(--mut);font-size:11px;margin-top:3px}
+.dash-empty{color:var(--mut);font-size:13px;padding:5px 0}
+.dash-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.dash-quick button{display:flex;align-items:center;gap:10px;text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:15px;padding:12px;color:var(--ink);font:600 13px inherit;cursor:pointer}
+.dash-quick i{font-style:normal;width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--soft);font-size:17px}
+@media(min-width:520px){.dash-quick{grid-template-columns:repeat(4,minmax(0,1fr))}.dash-quick button{flex-direction:column;align-items:flex-start}}
+
 </style>
 </head>
 <body>
 <main>
-<div id="hrow"><h1 id="h1">Учёба: ЮФ2611</h1>
-<p class="sub">КубГАУ, юридический факультет · версия 3.8</p>
+<div id="hrow"><div class="topline"><div><h1 id="h1">Учёба: ЮФ2611</h1><p class="sub">КубГАУ · юридический факультет</p></div><button id="themeToggle" class="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">☀️</button></div>
 <div id="bkw" class="nowbox" style="border:1px solid var(--warn)" hidden><span id="bkt"></span> <button class="add" type="button" id="bkb" style="margin-top:8px">Сделать копию</button></div></div>
 <div class="tabs" role="tablist" id="htabs">
   <button role="tab" data-tab="s" aria-selected="true">Расписание</button>
@@ -124,6 +206,16 @@ summary{cursor:pointer;font-weight:600}
   <button role="tab" data-tab="u" aria-selected="false">Предметы</button>
   <button role="tab" data-tab="q" aria-selected="false">Поиск</button>
 </div>
+
+<section id="dash" class="dashboard">
+  <div class="dash-greeting"><div><h2 id="dashGreeting">Добрый день!</h2><p>Твой учебный день — под контролем.</p></div><div class="dash-date" id="dashDate"></div></div>
+  <div class="dash-hero"><div class="dash-eyebrow" id="dashHeroLabel">ТВОЙ СЕГОДНЯШНИЙ ПЛАН</div><h3 id="dashHeroTitle">Всё начинается с одного шага</h3><p id="dashHeroText">Проверь расписание и ближайшие задачи.</p><button type="button" id="dashHeroAction">Открыть расписание →</button></div>
+  <div class="dash-stats"><div class="dash-stat"><strong id="dashLessons">—</strong><span>занятий сегодня</span></div><div class="dash-stat"><strong id="dashTasks">—</strong><span>активных задач</span></div><div class="dash-stat"><strong id="dashNotes">—</strong><span>конспектов</span></div></div>
+  <div class="dash-section"><div class="dash-section-head"><h3>Расписание на сегодня</h3><button class="dash-link" data-go="s">Все расписание →</button></div><div id="dashSchedule"></div></div>
+  <div class="dash-section"><div class="dash-section-head"><h3>Ближайшие задачи</h3><button class="dash-link" data-go="t">Все задачи →</button></div><div id="dashTaskList"></div></div>
+  <div class="dash-section" id="dashExamSection" hidden><div class="dash-section-head"><h3>Подготовка к экзаменам</h3><button class="dash-link" data-go="e">Подробнее →</button></div><div id="dashExamList"></div></div>
+  <div><div class="dash-section-head"><h3>Быстрые действия</h3></div><div class="dash-quick"><button type="button" data-go="t"><i>＋</i>Добавить задачу</button><button type="button" data-go="n"><i>✎</i>Новый конспект</button><button type="button" data-go="s"><i>▦</i>Расписание</button><button type="button" data-go="p"><i>⚙</i>Настройки</button></div></div>
+</section>
 
 <section id="s">
   <div id="nowbox" class="nowbox" hidden></div>
@@ -215,6 +307,17 @@ summary{cursor:pointer;font-weight:600}
 
 <script>
 var DEF="ЮФ2611", KEY="uch_v2";
+/* Theme preference is deliberately stored separately from uch_v2 user data. */
+var THEME_KEY="uch_theme_v1";
+function applyTheme(mode){
+  var chosen=mode||"dark";
+  document.documentElement.setAttribute("data-theme",chosen);
+  var b=document.getElementById("themeToggle");
+  if(b){b.textContent=chosen==="dark"?"☀️":"🌙";b.setAttribute("aria-label",chosen==="dark"?"Включить светлую тему":"Включить тёмную тему");b.title=b.getAttribute("aria-label")}
+}
+function toggleTheme(){var next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";try{localStorage.setItem(THEME_KEY,next)}catch(e){}applyTheme(next)}
+try{applyTheme(localStorage.getItem(THEME_KEY)||"dark")}catch(e){applyTheme("dark")}
+
 function src(g){return "https://s.kubsau.ru/?type_schedule=1&val="+encodeURIComponent(g)}
 var DN=["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"],DS=["Пн","Вт","Ср","Чт","Пт","Сб"];
 var SLOTS_MAIN=[["08:00","09:30"],["09:45","11:15"],["11:30","13:00"],["13:50","15:20"],["15:35","17:05"],["17:20","18:50"]];
@@ -1323,18 +1426,37 @@ function renderU(){
 /* общее */
 function opts(sel,list){list.forEach(function(s){var o=mk("option","",s);o.value=s;sel.appendChild(o)})}
 opts($("tsubj"),SUBJ);opts($("nsubj"),SUBJ);opts($("nfilter"),["Все предметы"].concat(SUBJ));
-var NAV="home",HT="s";
+var NAV="home",HT="dash";
 function showTab(){
   var id=NAV==="home"?HT:NAV;
-  ["s","t","n","q","j","p","e","u"].forEach(function(x){$(x).hidden=(x!==id)});
-  $("htabs").hidden=(NAV!=="home");$("hrow").hidden=(NAV!=="home");
+  ["dash","s","t","n","q","j","p","e","u"].forEach(function(x){$(x).hidden=(x!==id)});
+  $("htabs").hidden=(NAV!=="home"||HT==="dash");$("hrow").hidden=(NAV!=="home");
   document.querySelectorAll("[data-nav]").forEach(function(x){x.setAttribute("aria-selected",String(x.dataset.nav===NAV))});
   document.querySelectorAll("[data-tab]").forEach(function(x){x.setAttribute("aria-selected",String(x.dataset.tab===HT))});
-  if(id==="t")syncLes();if(id==="s")renderDays();if(id==="q")openQ();if(id==="j")renderJ();if(id==="p")renderP();if(id==="e")renderE();if(id==="u")renderU();
+  if(id==="dash")renderDashboard();if(id==="t")syncLes();if(id==="s")renderDays();if(id==="q")openQ();if(id==="j")renderJ();if(id==="p")renderP();if(id==="e")renderE();if(id==="u")renderU();
   window.scrollTo(0,0);
 }
 document.querySelectorAll("[data-tab]").forEach(function(b){b.onclick=function(){if(b.dataset.tab==="u"&&HT==="u")USEL="";HT=b.dataset.tab;showTab()}});
-document.querySelectorAll("[data-nav]").forEach(function(b){b.onclick=function(){NAV=b.dataset.nav;showTab()}});
+document.querySelectorAll("[data-nav]").forEach(function(b){b.onclick=function(){NAV=b.dataset.nav;if(NAV==="home")HT="dash";showTab()}});
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){NAV="home";HT=b.dataset.go;showTab()}});
+function renderDashboard(){
+  var now=new Date(),hour=now.getHours(),g=hour<12?"Доброе утро!":hour<18?"Добрый день!":"Добрый вечер!";
+  $("dashGreeting").textContent=g;$("dashDate").textContent=now.toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
+  var data=cur(),d=(now.getDay()+6)%7,w=weekOf(now),slots=(d===5?SLOTS_SAT:SLOTS_MAIN),lessons=data.lessons.filter(function(l){return l.w===w&&l.d===d}).sort(function(a,b){return slotOf(a.t)-slotOf(b.t)});
+  var active=S.tasks.filter(function(t){return !t.done}).sort(function(a,b){return a.due-b.due}),notes=S.notes||[];
+  $("dashLessons").textContent=lessons.length;$("dashTasks").textContent=active.length;$("dashNotes").textContent=notes.length;
+  var nowM=hour*60+now.getMinutes(),next=null,live=null;
+  lessons.forEach(function(l){var i=slotOf(l.t);if(i<0)return;if(nowM>=mm(slots[i][0])&&nowM<mm(slots[i][1]))live=l;else if(!next&&mm(slots[i][0])>nowM)next=l});
+  var focus=live||next;
+  $("dashHeroLabel").textContent=live?"СЕЙЧАС НА ЗАНЯТИИ":next?"СЛЕДУЮЩАЯ ПАРА":"ТВОЙ СЕГОДНЯШНИЙ ПЛАН";
+  $("dashHeroTitle").textContent=live?live.s:next?next.s:lessons.length?"Занятия на сегодня закончились":"Сегодня можно немного выдохнуть";
+  var detail="";if(focus){var ix=slotOf(focus.t);detail=(live?"Идёт занятие · до ":"Начало в ")+slots[ix][live?1:0]+(lessonText(focus)?" · "+lessonText(focus):"")}else detail=active.length?"Есть задачи, которые стоит запланировать.":"Новых срочных дел нет — хорошая возможность повторить материал.";
+  $("dashHeroText").textContent=detail;$("dashHeroAction").textContent=focus?"Открыть расписание →":"Посмотреть задачи →";$("dashHeroAction").onclick=function(){NAV="home";HT=focus?"s":"t";showTab()};
+  var sb=$("dashSchedule");sb.textContent="";if(!lessons.length)sb.appendChild(mk("div","dash-empty","На сегодня занятий по загруженному расписанию нет."));else lessons.slice(0,5).forEach(function(l){var ix=slotOf(l.t),r=mk("div","dash-lesson"),tm=mk("div","dash-time",ix>=0?slots[ix][0]:startOf(l.t)),c=mk("div"),title=mk("strong","",l.s),sub=mk("small","",(l.k?KN[l.k]+" · ":"")+lessonText(l));c.appendChild(title);if(sub.textContent)c.appendChild(sub);r.appendChild(tm);r.appendChild(c);sb.appendChild(r)});
+  var tb=$("dashTaskList");tb.textContent="";if(!active.length)tb.appendChild(mk("div","dash-empty","Все задачи выполнены. Отличная работа!"));else active.slice(0,4).forEach(function(t){var r=mk("label","dash-task"),cb=mk("input"),c=mk("span");cb.type="checkbox";cb.checked=!!t.done;cb.onchange=function(){t.done=cb.checked;save();renderDashboard();renderTasks()};c.appendChild(mk("strong","",t.title));c.appendChild(mk("small","",t.subj+" · "+fmt(t.due)));r.appendChild(cb);r.appendChild(c);tb.appendChild(r)});
+  var upcoming=(S.exams||[]).filter(function(e){return e.date&&e.date>=Date.now()}).sort(function(a,b){return a.date-b.date}).slice(0,2),eb=$("dashExamList");eb.textContent="";$("dashExamSection").hidden=!upcoming.length;upcoming.forEach(function(e){eb.appendChild(mk("div","dash-lesson",e.kind+" · "+fmt(e.date)+" · "+examLeft(e)))});
+}
+
 function renderBk(){
   var has=hasData(),age=S.lastBk?(Date.now()-S.lastBk)/864e5:1e9;
   var w=$("bkw");w.hidden=!(has&&S.nset.bk.on&&age>=S.nset.bk.d);if(w.hidden)return;
@@ -1346,14 +1468,15 @@ $("ttype").onchange=syncLes;$("tsubj").onchange=syncLes;$("tles").onchange=funct
 $("gf").onsubmit=function(e){e.preventDefault();var v=$("gin").value.replace(/\s+/g,"").toUpperCase();if(!v)return;
   S.group=v;save();$("gin").value="";$("gbox").open=false;renderDays();if(navigator.onLine)refresh()};
 if("Notification" in window&&Notification.permission==="default"){$("notif").hidden=false;$("notif").onclick=function(){Notification.requestPermission().then(function(){$("notif").hidden=true})}}
-load();renderDays();renderTasks();renderNotes();renderBk();notifyDue();
+document.getElementById("themeToggle").addEventListener("click",toggleTheme);
+load();renderDays();renderTasks();renderNotes();renderBk();notifyDue();renderDashboard();
 if(window.NATIVE){$("tnote").textContent="Уведомления приходят от приложения, даже когда оно закрыто. Когда их присылать, выбирается во вкладке «Настройки». Разрешите уведомления, когда iPhone спросит.";save()}
 /* при открытии: если копию давно не делали, предлагаем сохранить (не чаще раза в день) */
 setTimeout(function(){try{
   var b=S.nset.bk,age=(Date.now()-(S.lastBk||S.bkBase||Date.now()))/864e5,day=dkey(new Date());
   if(window.NATIVE&&b.on&&hasData()&&age>=b.d&&S.bkAsk!==day){S.bkAsk=day;save();if(confirm("Копию данных давно не делали. Сохранить её сейчас в «Файлы»?"))$("bk").click()}
 }catch(e){}},1500);
-setInterval(function(){renderDays();renderTasks();notifyDue()},60000);
+setInterval(function(){renderDays();renderTasks();renderDashboard();notifyDue()},60000);
 if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}}
 applyPrefetched().then(function(){if(navigator.onLine)refresh()});
 window.addEventListener("online",refresh);
