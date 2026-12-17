@@ -125,7 +125,7 @@ summary{cursor:pointer;font-weight:600}
 }
 html{background:var(--bg);transition:background .2s ease}
 body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;letter-spacing:-.012em}
-main{max-width:680px;padding:18px 18px calc(100px + env(safe-area-inset-bottom,0px))}
+main{max-width:680px;padding:18px 18px calc(148px + env(safe-area-inset-bottom,0px))}
 .topline{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin:4px 0 18px}
 .topline h1{font-size:clamp(29px,8vw,36px);letter-spacing:-.045em;margin:4px 0 5px}
 .topline .sub{margin:0;color:var(--mut);font-size:13px}
@@ -133,7 +133,7 @@ main{max-width:680px;padding:18px 18px calc(100px + env(safe-area-inset-bottom,0
 .tabs{background:var(--sf);border:1px solid var(--ln);border-radius:15px;padding:4px;gap:3px;margin:0 0 18px;overflow-x:auto}
 .tabs button{border:0;border-radius:11px;padding:10px 8px;white-space:nowrap;font-size:13px}
 .tabs button[aria-selected="true"]{background:var(--soft);color:var(--acl);border:0}
-.bnav{background:color-mix(in srgb,var(--sf) 92%,transparent);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:1px solid var(--ln);padding:9px 8px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 28px rgba(0,0,0,.07)}
+.bnav{background:color-mix(in srgb,var(--sf) 92%,transparent);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:1px solid var(--ln);padding:9px 8px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 28px rgba(0,0,0,.07)}
 .bnav button{font-size:10px;gap:5px;color:var(--mut);padding:2px 0}
 .bnav button span{font-size:20px;width:42px;height:28px;display:grid;place-items:center;padding:0;border-radius:12px}
 .bnav button[aria-selected="true"]{color:var(--acl)}
@@ -159,26 +159,26 @@ button:active{transform:scale(.98)}
 
 
 /* Uchyoba 2.0 — daily dashboard */
-.dashboard{display:grid;gap:14px;padding-bottom:8px}
+.dashboard{display:grid;gap:12px;padding-bottom:16px}
 .dash-greeting{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:4px 0 2px}
-.dash-greeting h2{font-size:27px;line-height:1.12;margin:0;font-weight:750;letter-spacing:-.04em}
+.dash-greeting h2{font-size:clamp(23px,6.2vw,27px);line-height:1.12;margin:0;font-weight:750;letter-spacing:-.04em}
 .dash-greeting p{margin:5px 0 0;color:var(--mut);font-size:14px}
 .dash-date{font-size:12px;color:var(--mut);font-weight:650;text-align:right}
-.dash-hero{position:relative;overflow:hidden;border-radius:22px;padding:19px;background:linear-gradient(135deg,#12633f,#188957 65%,#2b9b68);color:#fff;box-shadow:0 12px 30px rgba(10,95,57,.2)}
+.dash-hero{position:relative;overflow:hidden;border-radius:22px;padding:16px 17px;background:linear-gradient(135deg,#12633f,#188957 65%,#2b9b68);color:#fff;box-shadow:0 12px 30px rgba(10,95,57,.2)}
 .dash-hero:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(255,255,255,.14);border-radius:50%;right:-55px;top:-75px;box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 45px rgba(255,255,255,.025)}
 .dash-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.11em;font-weight:750;opacity:.8}
-.dash-hero h3{font-size:21px;line-height:1.22;margin:8px 0 5px;max-width:85%;letter-spacing:-.025em}
+.dash-hero h3{font-size:clamp(18px,4.8vw,21px);line-height:1.22;margin:7px 0 5px;max-width:88%;letter-spacing:-.025em}
 .dash-hero p{font-size:13px;margin:0;opacity:.84}
-.dash-hero button{margin-top:15px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:white;border-radius:12px;padding:9px 13px;font:600 13px inherit}
-.dash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.dash-stat{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:13px 11px;min-width:0}
-.dash-stat strong{display:block;font-size:23px;line-height:1.1;letter-spacing:-.04em;font-weight:750}
+.dash-hero button{position:relative;z-index:1;margin-top:11px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:white;border-radius:12px;padding:9px 13px;font:600 13px inherit}
+.dash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dash-stat{background:var(--sf);border:1px solid var(--ln);border-radius:15px;padding:11px 10px;min-width:0}
+.dash-stat strong{display:block;font-size:21px;line-height:1.1;letter-spacing:-.04em;font-weight:750}
 .dash-stat span{display:block;color:var(--mut);font-size:11px;margin-top:5px;line-height:1.25}
-.dash-section{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:15px}
+.dash-section{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:13px}
 .dash-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
 .dash-section-head h3{font-size:16px;margin:0;font-weight:750;letter-spacing:-.02em}
 .dash-link{border:0;background:none;color:var(--acl);font:600 12px inherit;padding:4px;cursor:pointer}
-.dash-lesson{display:grid;grid-template-columns:55px 1fr;gap:11px;padding:11px 0;border-top:1px solid var(--ln)}
+.dash-lesson{display:grid;grid-template-columns:55px minmax(0,1fr);gap:11px;padding:10px 0;border-top:1px solid var(--ln);border-radius:10px;position:relative}.dash-lesson.is-focus{background:var(--soft);padding:11px 9px;margin:2px -9px;border-top-color:transparent}.dash-lesson.is-focus .dash-time{font-size:13px}.dash-lesson.is-focus strong{color:var(--acl)}.dash-lesson-state{display:inline-flex;align-items:center;margin-top:6px;padding:2px 7px;border-radius:20px;background:var(--ac);color:#fff;font-size:10px;font-weight:750;letter-spacing:.03em}
 .dash-lesson:first-of-type{border-top:0;padding-top:0}
 .dash-time{font-size:12px;font-weight:700;color:var(--acl);font-variant-numeric:tabular-nums;padding-top:2px}
 .dash-lesson strong{display:block;font-size:14px;line-height:1.3}
@@ -1452,7 +1452,7 @@ function renderDashboard(){
   $("dashHeroTitle").textContent=live?live.s:next?next.s:lessons.length?"Занятия на сегодня закончились":"Сегодня можно немного выдохнуть";
   var detail="";if(focus){var ix=slotOf(focus.t);detail=(live?"Идёт занятие · до ":"Начало в ")+slots[ix][live?1:0]+(lessonText(focus)?" · "+lessonText(focus):"")}else detail=active.length?"Есть задачи, которые стоит запланировать.":"Новых срочных дел нет — хорошая возможность повторить материал.";
   $("dashHeroText").textContent=detail;$("dashHeroAction").textContent=focus?"Открыть расписание →":"Посмотреть задачи →";$("dashHeroAction").onclick=function(){NAV="home";HT=focus?"s":"t";showTab()};
-  var sb=$("dashSchedule");sb.textContent="";if(!lessons.length)sb.appendChild(mk("div","dash-empty","На сегодня занятий по загруженному расписанию нет."));else lessons.slice(0,5).forEach(function(l){var ix=slotOf(l.t),r=mk("div","dash-lesson"),tm=mk("div","dash-time",ix>=0?slots[ix][0]:startOf(l.t)),c=mk("div"),title=mk("strong","",l.s),sub=mk("small","",(l.k?KN[l.k]+" · ":"")+lessonText(l));c.appendChild(title);if(sub.textContent)c.appendChild(sub);r.appendChild(tm);r.appendChild(c);sb.appendChild(r)});
+  var sb=$("dashSchedule");sb.textContent="";if(!lessons.length)sb.appendChild(mk("div","dash-empty","На сегодня занятий по загруженному расписанию нет."));else lessons.slice(0,5).forEach(function(l){var ix=slotOf(l.t),isLive=l===live,isNext=l===next,r=mk("div","dash-lesson"+(isLive||isNext?" is-focus":"")),tm=mk("div","dash-time",ix>=0?slots[ix][0]:startOf(l.t)),c=mk("div"),title=mk("strong","",l.s),sub=mk("small","",(l.k?KN[l.k]+" · ":"")+lessonText(l));c.appendChild(title);if(sub.textContent)c.appendChild(sub);if(isLive||isNext)c.appendChild(mk("span","dash-lesson-state",isLive?"ИДЁТ СЕЙЧАС":"СЛЕДУЮЩАЯ ПАРА"));r.appendChild(tm);r.appendChild(c);sb.appendChild(r)});
   var tb=$("dashTaskList");tb.textContent="";if(!active.length)tb.appendChild(mk("div","dash-empty","Все задачи выполнены. Отличная работа!"));else active.slice(0,4).forEach(function(t){var r=mk("label","dash-task"),cb=mk("input"),c=mk("span");cb.type="checkbox";cb.checked=!!t.done;cb.onchange=function(){t.done=cb.checked;save();renderDashboard();renderTasks()};c.appendChild(mk("strong","",t.title));c.appendChild(mk("small","",t.subj+" · "+fmt(t.due)));r.appendChild(cb);r.appendChild(c);tb.appendChild(r)});
   var upcoming=(S.exams||[]).filter(function(e){return e.date&&e.date>=Date.now()}).sort(function(a,b){return a.date-b.date}).slice(0,2),eb=$("dashExamList");eb.textContent="";$("dashExamSection").hidden=!upcoming.length;upcoming.forEach(function(e){eb.appendChild(mk("div","dash-lesson",e.kind+" · "+fmt(e.date)+" · "+examLeft(e)))});
 }
